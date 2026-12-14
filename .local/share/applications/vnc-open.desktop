@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=VNC Viewer (vnc:// links)
+Exec=vnc-open %u
+MimeType=x-scheme-handler/vnc;
+NoDisplay=true
