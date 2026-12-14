@@ -1,13 +1,15 @@
 #!/bin/sh
-dir="${XDG_CACHE_HOME}/paste-images"
+dir="$HOME/share/paste"
 
 if wl-paste --list-types 2>/dev/null | grep -q '^image/'; then
     mkdir -p "$dir"
-    file="$dir/$(date +%Y%m%d-%H%M%S).png"
+    name="$(date +%Y%m%d-%H%M%S).png"
+    file="$dir/$name"
     wl-paste --type image/png > "$file" 2>/dev/null || exit 1
 
     # swap clipboard to the path, native-paste it, restore image
-    printf '%s' "$file" | wl-copy
+    # literal ~ (quoted, not expanded): resolves to each user's own synced copy
+    printf '%s' "~/share/paste/$name" | wl-copy
     # bare B: physical Ctrl+Shift still held → Ctrl+Shift+B → Alacritty Paste
     ydotool key 48:1 48:0
     # let the paste consume the path before restoring the image

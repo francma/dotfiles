@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# tofu-alacritty — open alacritty window via shared instance; starts it on first use.
+# First call: spawns alacritty listening on a fixed socket (window included).
+# Later calls: create-window in the existing instance (fast, one process).
+# Closing all windows ends the process; next call cold-starts it again.
+sock="${XDG_RUNTIME_DIR:-/run/user/$UID}/alacritty.sock"
+
+alacritty msg -s "$sock" create-window "$@" 2>/dev/null && exit 0
+
+rm -f "$sock" # stale socket from a dead instance
+exec setsid -f alacritty --socket "$sock" "$@"
