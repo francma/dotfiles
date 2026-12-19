@@ -38,11 +38,14 @@ fi
 alias doas='doas '
 alias sudo='sudo '
 alias ll='ls -alhv --group-directories-first'
-alias cgit="git --git-dir=$HOME/.config/dotfiles.git --work-tree=$HOME"
+alias cgit="git --git-dir=$HOME/.config/dotfiles.git --work-tree=$HOME "
 alias vim='nvim'
 alias cal='cal -m'
 alias ssh='TERM=xterm-256color ssh'
 alias wget=wget --hsts-file="$XDG_DATA_HOME/wget-hsts"
+
+source /usr/share/bash-completion/completions/git
+__git_complete cgit __git_main
 
 FG_BLACK="\001\e[1;30m\002"
 FG_RED="\001\e[1;31m\002"
