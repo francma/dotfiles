@@ -13,4 +13,9 @@ export LIBSEAT_BACKEND=logind
 export WLR_RENDERER=vulkan
 export FREETYPE_PROPERTIES="cff:no-stem-darkening=0 autofitter:no-stem-darkening=0"
 
+mkdir -p "${XDG_CONFIG_HOME}/sway/blocks/bin"
+for block in "battery" "time"; do
+    gcc "${XDG_CONFIG_HOME}/sway/blocks/$block.c" -o "${XDG_CONFIG_HOME}/sway/blocks/bin/$block"
+done
+
 exec sway

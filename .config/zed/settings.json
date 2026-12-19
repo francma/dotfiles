@@ -1,0 +1,130 @@
+// Zed settings
+//
+// For information on how to configure Zed, see the Zed
+// documentation: https://zed.dev/docs/configuring-zed
+//
+// To see all of Zed's default settings without changing your
+// custom settings, run `zed: open default settings` from the
+// command palette (cmd-shift-p / ctrl-shift-p)
+{
+  "cursor_blink": false,
+  "diff_view_style": "unified",
+  "hard_tabs": false,
+  "minimap": {
+    "show": "never"
+  },
+  "scrollbar": {
+    "show": "auto"
+  },
+  "autosave": {
+    "after_delay": {
+      "milliseconds": 1000
+    }
+  },
+  "show_wrap_guides": true,
+  "reduce_motion": "on",
+  "text_rendering_mode": "platform_default",
+  "agent_ui_font_size": 17.0,
+  "ui_font_weight": 500.0,
+  "buffer_font_weight": 500.0,
+  "title_bar": {
+    "show_sign_in": false
+  },
+  "vim": {
+    "toggle_relative_line_numbers": true
+  },
+  "toolbar": {
+    "agent_review": false,
+    "selections_menu": true,
+    "quick_actions": false,
+    "breadcrumbs": true
+  },
+  "proxy": "",
+  "disable_ai": true,
+  "ui_font_family": "Iosevka",
+  "suggest_extensions": false,
+  "auto_update": false,
+  "ssh_connections": [
+    {
+      "host": "localhost",
+      "username": "omnetic",
+      "args": [],
+      "projects": [
+        {
+          "paths": [
+            "/home/omnetic/projects/omnetic/backend-monorepo/./"
+          ]
+        }
+      ],
+      "nickname": "omnetic"
+    }
+  ],
+  "buffer_font_family": "JetBrains Mono",
+  "buffer_font_features": {
+      "calt": false
+    },
+  "project_panel": {
+    "auto_fold_dirs": true,
+    "starts_open": true,
+    "git_status": true,
+    "default_width": 400.0,
+    "show_diagnostics": "off",
+    "auto_reveal_entries": true,
+    "folder_indicator": "icon",
+    "entry_spacing": "comfortable",
+    "file_icons": true,
+    "dock": "left"
+  },
+  "outline_panel": {
+    "dock": "left"
+  },
+  "collaboration_panel": {
+    "button": false,
+    "dock": "left"
+  },
+  "agent": {
+    "button": false,
+    "dock": "right",
+    "favorite_models": [],
+    "model_parameters": []
+  },
+  "git_panel": {
+    "dock": "left"
+  },
+  "git": {
+    "branch_picker": {
+      "show_author_name": true
+    },
+    "inline_blame": {
+      "location": "inline",
+      "enabled": true
+    },
+    "diff_base": "default_branch"
+  },
+  "tab_bar": {
+    "show": false
+  },
+  "telemetry": {
+    "diagnostics": false,
+    "metrics": false,
+    "anthropic_retention": false
+  },
+  "vim_mode": true,
+  "icon_theme": {
+    "mode": "light",
+    "light": "Zed (Default)",
+    "dark": "Zed (Default)"
+  },
+  "ui_font_size": 17.0,
+  "buffer_font_size": 16.0,
+  "theme": {
+    "mode": "light",
+    "light": "Foxberry",
+    "dark": "Melange Dark",
+  },
+  "languages": {
+      "PHP": {
+        "language_servers": ["phpantom", "!intelephense", "!phpactor", "!phptools", "..."]
+      }
+    }
+}
