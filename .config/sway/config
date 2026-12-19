@@ -5,6 +5,8 @@ floating_modifier $mod
 
 gaps inner 5
 
+bindsym $mod+Shift+m exec swayidle -w timeout 1 'swaymsg "output * power off"' resume 'swaymsg "output * power on" && kill $PPID'
+
 # volume controls
 bindsym XF86AudioRaiseVolume exec tofu-volume inc
 bindsym XF86AudioLowerVolume exec tofu-volume dec
@@ -37,8 +39,10 @@ for_window [app_id="firefox" title="Firefox — Sharing Indicator"] kill
 
 for_window [app_id="chromium-agent"] move to workspace 9
 
+for_window [class="Vncviewer"] floating enable
+
 bindsym $mod+p exec pavucontrol
-for_window [app_id="org.pulseaudio.pavucontrol"] floating enable, resize set width 800 height 800 
+for_window [app_id="org.pulseaudio.pavucontrol"] floating enable, resize set width 1600 px height 900
 
 # program launcher
 bindsym $mod+d exec tofu-run
@@ -205,9 +209,14 @@ input 9610:30:HAILUCK_CO.,LTD_USB_KEYBOARD_Touchpad {
     pointer_accel 1
 }
 
-output * {
-    background #000000 solid_color
-}
+# output * max_render_time off
+# output * {
+#     background #000000 solid_color
+# }
+
+# output * allow_tearing yes
+
+# for_window [app_id=".*"] allow_tearing yes
 
 exec swayidle -w before-sleep 'swaylock -f'
 
